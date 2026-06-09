@@ -1,9 +1,14 @@
-import React from 'react';
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders TurtleRocket Time Twister heading', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  const heading = screen.getByRole('heading', { name: /TurtleRocket Time Twister/i });
+  expect(heading).toBeInTheDocument();
+});
+
+test('renders app container with correct class', () => {
+  const { container } = render(<App />);
+  const appContainer = container.querySelector('.app-container');
+  expect(appContainer).toBeInTheDocument();
 });
